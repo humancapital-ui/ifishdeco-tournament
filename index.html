@@ -25,6 +25,7 @@
 </head>
 <body class="text-slate-800 antialiased pb-20 md:pb-0 md:pl-64">
 
+    <!-- Loading Overlay -->
     <div id="loading-overlay" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex flex-col items-center justify-center hidden">
         <div class="bg-white p-6 rounded-2xl shadow-xl flex flex-col items-center space-y-4">
             <div class="loader w-10 h-10 border-4"></div>
@@ -32,6 +33,7 @@
         </div>
     </div>
 
+    <!-- Navigation -->
     <aside class="fixed bottom-0 left-0 w-full md:w-64 md:top-0 md:h-screen bg-slate-950 text-slate-200 flex flex-row md:flex-col z-40 shadow-[0_-4px_10px_rgba(0,0,0,0.2)] md:shadow-none border-t md:border-t-0 md:border-r border-slate-800">
         <div class="hidden md:flex p-5 border-b border-slate-800 items-center space-x-3">
             <div class="bg-red-600 text-white p-2 rounded-lg font-bold tracking-wider text-sm shadow-md">IFISHDECO</div>
@@ -82,6 +84,7 @@
     </aside>
 
     <div class="w-full min-h-screen flex flex-col">
+        <!-- Header -->
         <header class="sticky top-0 bg-white border-b border-slate-200 flex items-center justify-between p-3 md:px-8 md:py-4 shrink-0 shadow-sm z-30 w-full">
             <div class="flex items-center space-x-3">
                 <div class="bg-red-600 text-white p-1.5 rounded-md font-bold tracking-wider text-[10px] md:hidden">IFISHDECO</div>
@@ -232,22 +235,7 @@
             "Layanan Strategis & Pengembangan Usaha"
         ];
         
-        const categories = [
-            "Tenis Meja Tunggal Putra", 
-            "E-Sports Rabbids", 
-            "E-Sports FIFA", 
-            "Tenis Meja Tunggal Putri", 
-            "Badminton Tunggal Putri", 
-            "Tenis Meja Ganda Campuran", 
-            "Badminton Ganda Putra", 
-            "Badminton Ganda Putri", 
-            "Badminton Ganda Campuran", 
-            "Padel Ganda Putra", 
-            "Padel Ganda Putri", 
-            "Padel Ganda Campuran",
-            "Badminton Tunggal Putra"
-        ];
-
+        let categories = []; 
         let tournamentMatches = [];
         let dataPerwakilan = []; 
         let isAdminAuthenticated = false;
@@ -284,6 +272,9 @@
                         scoreB: d.scoreB !== "" ? parseInt(d.scoreB) : "",
                         matchDate: d.matchDate ? d.matchDate : "-"
                     }));
+
+                    // LOGIKA DINAMIS: Mengekstrak seluruh kategori yang diketik di Spreadsheet
+                    categories = [...new Set(tournamentMatches.map(m => m.category))];
 
                     dataPerwakilan = data.perwakilan || [];
 
@@ -421,7 +412,8 @@
                 standings[dir] = { name: dir, played: 0, won: 0, drawn: 0, lost: 0, scoreFor: 0, scoreAgainst: 0, points: 0 };
             });
 
-            const catMatches = tournamentMatches.filter(m => m.category.includes(catName));
+            // Dikembalikan ke '===' karena dropdown sudah identik dengan data Sheet
+            const catMatches = tournamentMatches.filter(m => m.category === catName);
 
             catMatches.forEach(m => {
                 if (m.played) {
@@ -594,7 +586,8 @@
             const container = document.getElementById('container-jadwal-hasil');
             container.innerHTML = "";
 
-            const catMatches = tournamentMatches.filter(m => m.category.includes(catName));
+            // Dikembalikan ke '===' karena dropdown sudah identik dengan data Sheet
+            const catMatches = tournamentMatches.filter(m => m.category === catName);
 
             catMatches.forEach(m => {
                 const isDraw = m.played && m.scoreA === m.scoreB;
@@ -646,7 +639,8 @@
             const container = document.getElementById('container-matches');
             container.innerHTML = "";
 
-            const catMatches = tournamentMatches.filter(m => m.category.includes(catName));
+            // Dikembalikan ke '===' karena dropdown sudah identik dengan data Sheet
+            const catMatches = tournamentMatches.filter(m => m.category === catName);
 
             catMatches.forEach(m => {
                 const isDraw = m.played && m.scoreA === m.scoreB;
