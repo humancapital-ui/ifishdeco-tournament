@@ -233,10 +233,19 @@
         ];
         
         const categories = [
-            "Padel Ganda Putra", "Padel Ganda Putri", "Padel Ganda Campuran",
-            "Badminton Tunggal Putra", "Badminton Tunggal Putri", "Badminton Ganda Putra", "Badminton Ganda Putri", "Badminton Ganda Campuran",
-            "Tenis Meja Tunggal Putra", "Tenis Meja Tunggal Putri", "Tenis Meja Ganda Campuran",
-            "E-Sports FIFA", "E-Sports Rabbids"
+            "Tenis Meja Tunggal Putra", 
+            "E-Sports Rabbids", 
+            "E-Sports FIFA", 
+            "Tenis Meja Tunggal Putri", 
+            "Badminton Tunggal Putri", 
+            "Tenis Meja Ganda Campuran", 
+            "Badminton Ganda Putra", 
+            "Badminton Ganda Putri", 
+            "Badminton Ganda Campuran", 
+            "Padel Ganda Putra", 
+            "Padel Ganda Putri", 
+            "Padel Ganda Campuran",
+            "Badminton Tunggal Putra"
         ];
 
         let tournamentMatches = [];
@@ -412,7 +421,6 @@
                 standings[dir] = { name: dir, played: 0, won: 0, drawn: 0, lost: 0, scoreFor: 0, scoreAgainst: 0, points: 0 };
             });
 
-            // MENGGUNAKAN INCLUDES UNTUK OPSI B
             const catMatches = tournamentMatches.filter(m => m.category.includes(catName));
 
             catMatches.forEach(m => {
@@ -586,7 +594,6 @@
             const container = document.getElementById('container-jadwal-hasil');
             container.innerHTML = "";
 
-            // MENGGUNAKAN INCLUDES UNTUK OPSI B
             const catMatches = tournamentMatches.filter(m => m.category.includes(catName));
 
             catMatches.forEach(m => {
@@ -639,7 +646,6 @@
             const container = document.getElementById('container-matches');
             container.innerHTML = "";
 
-            // MENGGUNAKAN INCLUDES UNTUK OPSI B
             const catMatches = tournamentMatches.filter(m => m.category.includes(catName));
 
             catMatches.forEach(m => {
