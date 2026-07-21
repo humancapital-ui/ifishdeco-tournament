@@ -129,7 +129,7 @@
                 </div>
             </div>
 
-            <!-- SCREEN: DAFTAR PERWAKILAN -->
+            <!-- SCREEN: DAFTAR PERWAKILAN (WITH STICKY/FREEZE COLUMN) -->
             <div id="screen-perwakilan" class="space-y-4 md:space-y-6 screen-view hidden max-w-full mx-auto w-full">
                 <div class="bg-white p-3 md:p-5 rounded-xl border border-slate-200 shadow-sm flex justify-between items-center">
                     <div>
@@ -141,7 +141,7 @@
                     </button>
                 </div>
                 
-                <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden w-full">
+                <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden w-full relative">
                     <div class="w-full overflow-x-auto table-scroll-container">
                         <table class="w-full text-left border-collapse table-perwakilan text-xs md:text-sm">
                             <thead id="thead-perwakilan">
@@ -156,7 +156,8 @@
             <!-- SCREEN: JADWAL & HASIL -->
             <div id="screen-jadwal-hasil" class="space-y-4 md:space-y-6 screen-view hidden max-w-4xl mx-auto w-full">
                 <div class="bg-white p-3 md:p-4 rounded-xl border border-slate-200 shadow-sm flex flex-col md:flex-row gap-3 justify-between items-center">
-                    <div class="w-full md:w-72">
+                    <!-- LEBAR DIPERBESAR AGAR TEKS DROPDOWN TIDAK KEPOTONG -->
+                    <div class="w-full md:w-[450px] lg:w-[500px]">
                         <label class="block text-[10px] md:text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1 md:mb-1.5 ml-1">Pilih Kategori Lomba</label>
                         <select id="select-kategori-jadwal" onchange="loadJadwalHasil()" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-slate-50 font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-shadow shadow-sm">
                         </select>
@@ -172,7 +173,8 @@
             <!-- SCREEN: INPUT SKOR -->
             <div id="screen-input-skor" class="space-y-4 md:space-y-6 screen-view hidden max-w-4xl mx-auto w-full">
                 <div class="bg-white p-3 md:p-4 rounded-xl border border-slate-200 shadow-sm flex flex-col md:flex-row gap-3 justify-between items-center">
-                    <div class="w-full md:w-72">
+                    <!-- LEBAR DIPERBESAR AGAR TEKS DROPDOWN TIDAK KEPOTONG -->
+                    <div class="w-full md:w-[450px] lg:w-[500px]">
                         <label class="block text-[10px] md:text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1 md:mb-1.5 ml-1">Kategori Lomba (Input Mode)</label>
                         <select id="select-kategori-input" onchange="loadMatchesToInput()" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-amber-50 font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-shadow shadow-sm">
                         </select>
@@ -188,7 +190,8 @@
             <!-- SCREEN: KLASEMEN KATEGORI -->
             <div id="screen-klasemen-kategori" class="space-y-4 md:space-y-6 screen-view hidden max-w-5xl mx-auto w-full">
                 <div class="bg-white p-3 md:p-4 rounded-xl border border-slate-200 shadow-sm">
-                    <div class="w-full md:w-72">
+                    <!-- LEBAR DIPERBESAR AGAR TEKS DROPDOWN TIDAK KEPOTONG -->
+                    <div class="w-full md:w-[450px] lg:w-[500px]">
                         <label class="block text-[10px] md:text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1 md:mb-1.5 ml-1">Kategori Lomba</label>
                         <select id="select-kategori-klasemen" onchange="renderKlasemenKategori()" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-slate-50 font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-shadow shadow-sm">
                         </select>
@@ -273,9 +276,7 @@
                         matchDate: d.matchDate ? d.matchDate : "-"
                     }));
 
-                    // LOGIKA DINAMIS: Mengekstrak seluruh kategori yang diketik di Spreadsheet
                     categories = [...new Set(tournamentMatches.map(m => m.category))];
-
                     dataPerwakilan = data.perwakilan || [];
 
                     renderAll();
@@ -412,7 +413,6 @@
                 standings[dir] = { name: dir, played: 0, won: 0, drawn: 0, lost: 0, scoreFor: 0, scoreAgainst: 0, points: 0 };
             });
 
-            // Dikembalikan ke '===' karena dropdown sudah identik dengan data Sheet
             const catMatches = tournamentMatches.filter(m => m.category === catName);
 
             catMatches.forEach(m => {
@@ -511,9 +511,18 @@
             }
 
             const headerRow = document.createElement('tr');
-            dataPerwakilan[0].forEach(headerText => {
+            dataPerwakilan[0].forEach((headerText, colIndex) => {
                 const th = document.createElement('th');
-                th.className = "px-3 py-3 md:px-4 md:py-3 text-center whitespace-nowrap";
+                let baseClasses = "px-3 py-3 md:px-4 md:py-3 text-center whitespace-nowrap";
+                
+                if (colIndex === 0) {
+                    th.className = baseClasses + " sticky left-0 z-20 bg-slate-900 border-r border-slate-700 min-w-[100px] max-w-[100px]";
+                } else if (colIndex === 1) {
+                    th.className = baseClasses + " sticky left-[100px] z-20 bg-slate-900 border-r border-slate-700 min-w-[160px] max-w-[160px] shadow-[4px_0_6px_-2px_rgba(0,0,0,0.3)]";
+                } else {
+                    th.className = baseClasses;
+                }
+                
                 th.innerText = headerText;
                 headerRow.appendChild(th);
             });
@@ -522,15 +531,17 @@
             let currentCabang = "";
             for (let i = 1; i < dataPerwakilan.length; i++) {
                 const row = dataPerwakilan[i];
+                const isEven = i % 2 === 0;
                 const tr = document.createElement('tr');
-                tr.className = i % 2 === 0 ? "bg-white" : "bg-slate-50/50 hover:bg-slate-100 transition-colors";
+                
+                tr.className = isEven ? "group bg-white hover:bg-slate-100 transition-colors" : "group bg-slate-50 hover:bg-slate-100 transition-colors";
 
                 row.forEach((cellData, colIndex) => {
                     const td = document.createElement('td');
-                    td.className = "px-3 py-2 md:px-4 md:py-3 whitespace-nowrap";
+                    let baseClasses = "px-3 py-2 md:px-4 md:py-3 whitespace-nowrap";
                     
                     if (colIndex === 0) {
-                        td.className += " font-bold bg-slate-100/50 align-middle text-center border-r";
+                        td.className = baseClasses + " sticky left-0 z-10 font-bold bg-slate-100 group-hover:bg-slate-200 align-middle text-center border-r border-slate-200 min-w-[100px] max-w-[100px] whitespace-normal break-words";
                         if (cellData !== "") {
                             currentCabang = cellData;
                             td.innerText = cellData;
@@ -538,12 +549,13 @@
                             td.innerText = "";
                         }
                     } else if (colIndex === 1) {
-                        td.className += " font-semibold bg-white border-r text-slate-800";
+                        let rowBg = isEven ? "bg-white group-hover:bg-slate-100" : "bg-slate-50 group-hover:bg-slate-100";
+                        td.className = baseClasses + ` sticky left-[100px] z-10 font-semibold ${rowBg} border-r border-slate-200 text-slate-800 min-w-[160px] max-w-[160px] whitespace-normal break-words shadow-[4px_0_6px_-2px_rgba(0,0,0,0.1)] transition-colors`;
                         td.innerText = cellData;
                     } else {
+                        td.className = baseClasses;
                         td.innerText = cellData || "-";
                     }
-
                     tr.appendChild(td);
                 });
                 tbody.appendChild(tr);
@@ -586,7 +598,6 @@
             const container = document.getElementById('container-jadwal-hasil');
             container.innerHTML = "";
 
-            // Dikembalikan ke '===' karena dropdown sudah identik dengan data Sheet
             const catMatches = tournamentMatches.filter(m => m.category === catName);
 
             catMatches.forEach(m => {
@@ -639,7 +650,6 @@
             const container = document.getElementById('container-matches');
             container.innerHTML = "";
 
-            // Dikembalikan ke '===' karena dropdown sudah identik dengan data Sheet
             const catMatches = tournamentMatches.filter(m => m.category === catName);
 
             catMatches.forEach(m => {
