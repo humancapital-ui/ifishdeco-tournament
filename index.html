@@ -7,27 +7,21 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
     <style>
-        /* Mengembalikan ke standar scrolling web normal */
-        body { 
-            font-family: 'Inter', sans-serif; 
-            background-color: #f8fafc; 
-        }
-
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; }
         .loader {
             border: 3px solid #f3f3f3; border-top: 3px solid #ef4444;
             border-radius: 50%; width: 20px; height: 20px; animation: spin 1s linear infinite;
         }
         @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
-        
-        /* Custom Scrollbar */
         ::-webkit-scrollbar { width: 6px; height: 6px; }
         ::-webkit-scrollbar-track { background: #f1f1f1; }
         ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
         ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        .table-scroll-container { -webkit-overflow-scrolling: touch; }
         
-        .table-scroll-container {
-            -webkit-overflow-scrolling: touch;
-        }
+        /* Tambahan CSS khusus untuk tabel perwakilan agar rapi seperti gambar */
+        .table-perwakilan th, .table-perwakilan td { border: 1px solid #e2e8f0; }
+        .table-perwakilan thead th { background-color: #0f172a; color: white; border-color: #1e293b; }
     </style>
 </head>
 <body class="text-slate-800 antialiased pb-20 md:pb-0 md:pl-64">
@@ -40,7 +34,6 @@
     </div>
 
     <aside class="fixed bottom-0 left-0 w-full md:w-64 md:top-0 md:h-screen bg-slate-950 text-slate-200 flex flex-row md:flex-col z-40 shadow-[0_-4px_10px_rgba(0,0,0,0.2)] md:shadow-none border-t md:border-t-0 md:border-r border-slate-800">
-        
         <div class="hidden md:flex p-5 border-b border-slate-800 items-center space-x-3">
             <div class="bg-red-600 text-white p-2 rounded-lg font-bold tracking-wider text-sm shadow-md">IFISHDECO</div>
             <div>
@@ -49,25 +42,30 @@
             </div>
         </div>
         
-        <nav class="flex-1 flex flex-row md:flex-col justify-around md:justify-start w-full p-2 md:p-4 space-x-1 md:space-x-0 md:space-y-2">
+        <nav class="flex-1 flex flex-row md:flex-col justify-around md:justify-start w-full p-2 md:p-4 space-x-1 md:space-x-0 md:space-y-2 overflow-x-auto md:overflow-visible">
             <div class="hidden md:block pt-2 pb-2 px-3 text-xs font-semibold text-slate-500 tracking-wider uppercase">Menu Utama</div>
             
-            <button onclick="switchTab('dashboard')" id="btn-dashboard" class="nav-btn flex-1 md:flex-none flex flex-col md:flex-row items-center justify-center md:justify-start space-y-1 md:space-y-0 md:space-x-3 py-2 md:py-3 px-1 md:px-3 rounded-xl md:rounded-lg text-[10px] md:text-sm font-medium transition bg-slate-800 text-white shadow-sm">
+            <button onclick="switchTab('dashboard')" id="btn-dashboard" class="nav-btn flex-shrink-0 md:flex-none flex flex-col md:flex-row items-center justify-center md:justify-start space-y-1 md:space-y-0 md:space-x-3 py-2 md:py-3 px-2 md:px-3 rounded-xl md:rounded-lg text-[10px] md:text-sm font-medium transition bg-slate-800 text-white shadow-sm">
                 <span class="text-lg md:text-base">🏆</span> 
                 <span class="hidden md:inline">Dashboard Umum</span><span class="md:hidden tracking-wide">Umum</span>
             </button>
 
-            <button onclick="switchTab('jadwal-hasil')" id="btn-jadwal-hasil" class="nav-btn flex-1 md:flex-none flex flex-col md:flex-row items-center justify-center md:justify-start space-y-1 md:space-y-0 md:space-x-3 py-2 md:py-3 px-1 md:px-3 rounded-xl md:rounded-lg text-[10px] md:text-sm font-medium transition text-slate-400 hover:bg-slate-900 hover:text-white">
+            <button onclick="switchTab('perwakilan')" id="btn-perwakilan" class="nav-btn flex-shrink-0 md:flex-none flex flex-col md:flex-row items-center justify-center md:justify-start space-y-1 md:space-y-0 md:space-x-3 py-2 md:py-3 px-2 md:px-3 rounded-xl md:rounded-lg text-[10px] md:text-sm font-medium transition text-slate-400 hover:bg-slate-900 hover:text-white">
+                <span class="text-lg md:text-base">👥</span> 
+                <span class="hidden md:inline">Daftar Perwakilan</span><span class="md:hidden tracking-wide">Pemain</span>
+            </button>
+
+            <button onclick="switchTab('jadwal-hasil')" id="btn-jadwal-hasil" class="nav-btn flex-shrink-0 md:flex-none flex flex-col md:flex-row items-center justify-center md:justify-start space-y-1 md:space-y-0 md:space-x-3 py-2 md:py-3 px-2 md:px-3 rounded-xl md:rounded-lg text-[10px] md:text-sm font-medium transition text-slate-400 hover:bg-slate-900 hover:text-white">
                 <span class="text-lg md:text-base">📅</span> 
                 <span class="hidden md:inline">Jadwal & Hasil</span><span class="md:hidden tracking-wide">Jadwal</span>
             </button>
             
-            <button onclick="switchTab('input-skor')" id="btn-input-skor" class="nav-btn flex-1 md:flex-none flex flex-col md:flex-row items-center justify-center md:justify-start space-y-1 md:space-y-0 md:space-x-3 py-2 md:py-3 px-1 md:px-3 rounded-xl md:rounded-lg text-[10px] md:text-sm font-medium transition text-slate-400 hover:bg-slate-900 hover:text-white">
+            <button onclick="switchTab('input-skor')" id="btn-input-skor" class="nav-btn flex-shrink-0 md:flex-none flex flex-col md:flex-row items-center justify-center md:justify-start space-y-1 md:space-y-0 md:space-x-3 py-2 md:py-3 px-2 md:px-3 rounded-xl md:rounded-lg text-[10px] md:text-sm font-medium transition text-slate-400 hover:bg-slate-900 hover:text-white">
                 <span class="text-lg md:text-base">✏️</span> 
                 <span class="hidden md:inline">Input Skor Match</span><span class="md:hidden tracking-wide">Input</span>
             </button>
             
-            <button onclick="switchTab('klasemen-kategori')" id="btn-klasemen-kategori" class="nav-btn flex-1 md:flex-none flex flex-col md:flex-row items-center justify-center md:justify-start space-y-1 md:space-y-0 md:space-x-3 py-2 md:py-3 px-1 md:px-3 rounded-xl md:rounded-lg text-[10px] md:text-sm font-medium transition text-slate-400 hover:bg-slate-900 hover:text-white">
+            <button onclick="switchTab('klasemen-kategori')" id="btn-klasemen-kategori" class="nav-btn flex-shrink-0 md:flex-none flex flex-col md:flex-row items-center justify-center md:justify-start space-y-1 md:space-y-0 md:space-x-3 py-2 md:py-3 px-2 md:px-3 rounded-xl md:rounded-lg text-[10px] md:text-sm font-medium transition text-slate-400 hover:bg-slate-900 hover:text-white">
                 <span class="text-lg md:text-base">📊</span> 
                 <span class="hidden md:inline">Klasemen Lomba</span><span class="md:hidden tracking-wide">Lomba</span>
             </button>
@@ -85,7 +83,6 @@
     </aside>
 
     <div class="w-full min-h-screen flex flex-col">
-        
         <header class="sticky top-0 bg-white border-b border-slate-200 flex items-center justify-between p-3 md:px-8 md:py-4 shrink-0 shadow-sm z-30 w-full">
             <div class="flex items-center space-x-3">
                 <div class="bg-red-600 text-white p-1.5 rounded-md font-bold tracking-wider text-[10px] md:hidden">IFISHDECO</div>
@@ -98,8 +95,8 @@
 
         <main class="flex-1 p-3 md:p-8 w-full max-w-full overflow-x-hidden">
             
+            <!-- SCREEN: DASHBOARD -->
             <div id="screen-dashboard" class="space-y-4 md:space-y-6 screen-view max-w-6xl mx-auto w-full">
-                
                 <div class="bg-gradient-to-br from-red-700 via-red-600 to-amber-600 rounded-xl md:rounded-2xl p-5 md:p-8 text-white shadow-md flex justify-between items-center relative overflow-hidden">
                     <div class="absolute -right-6 -top-6 opacity-10 text-8xl md:text-9xl transform rotate-12">🏆</div>
                     <div class="space-y-2 md:space-y-3 relative z-10 w-full">
@@ -107,21 +104,10 @@
                         <p class="text-[11px] md:text-sm text-red-50 max-w-xl leading-relaxed opacity-90">
                             Peringkat ditentukan dari perolehan medali (Juara 1-3) di setiap kategori lomba.
                         </p>
-                        <div class="inline-flex flex-wrap gap-2 mt-2">
-                            <span class="text-[10px] md:text-xs font-bold bg-white/20 backdrop-blur-sm px-2.5 py-1 rounded-full border border-white/10 shadow-sm whitespace-nowrap">🥇 Emas: 3 Poin</span>
-                            <span class="text-[10px] md:text-xs font-bold bg-white/20 backdrop-blur-sm px-2.5 py-1 rounded-full border border-white/10 shadow-sm whitespace-nowrap">🥈 Perak: 2 Poin</span>
-                            <span class="text-[10px] md:text-xs font-bold bg-white/20 backdrop-blur-sm px-2.5 py-1 rounded-full border border-white/10 shadow-sm whitespace-nowrap">🥉 Prg: 1 Poin</span>
-                        </div>
                     </div>
                 </div>
 
                 <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden w-full">
-                    <div class="px-4 py-3 md:px-6 md:py-4 border-b border-slate-100 bg-slate-50 flex justify-between items-center">
-                        <h4 class="font-bold text-slate-900 text-xs md:text-sm uppercase tracking-wider flex items-center space-x-2">
-                            <span>Papan Peringkat</span>
-                        </h4>
-                    </div>
-                    
                     <div class="w-full overflow-x-auto table-scroll-container">
                         <table class="w-full text-left border-collapse min-w-[600px]">
                             <thead>
@@ -141,6 +127,33 @@
                 </div>
             </div>
 
+            <!-- SCREEN: DAFTAR PERWAKILAN (BARU) -->
+            <div id="screen-perwakilan" class="space-y-4 md:space-y-6 screen-view hidden max-w-full mx-auto w-full">
+                <div class="bg-white p-3 md:p-5 rounded-xl border border-slate-200 shadow-sm flex justify-between items-center">
+                    <div>
+                        <h3 class="font-bold text-slate-900 text-sm md:text-base">Daftar Pemain / Perwakilan Direktorat</h3>
+                        <p class="text-xs text-slate-500 mt-1">Data ditarik secara real-time dari Spreadsheet panitia.</p>
+                    </div>
+                    <button onclick="fetchDataFromServer()" class="px-3 py-1.5 md:px-4 md:py-2 bg-blue-50 text-blue-600 rounded-lg text-xs font-bold border border-blue-200 hover:bg-blue-100 transition flex justify-center items-center space-x-2">
+                        <span class="text-base">&#8635;</span> <span class="hidden md:inline">Refresh Data</span>
+                    </button>
+                </div>
+                
+                <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden w-full">
+                    <div class="w-full overflow-x-auto table-scroll-container">
+                        <table class="w-full text-left border-collapse table-perwakilan text-xs md:text-sm">
+                            <thead id="thead-perwakilan">
+                                <!-- Rendered via JS -->
+                            </thead>
+                            <tbody id="tbody-perwakilan" class="divide-y divide-slate-100 font-medium text-slate-700">
+                                <!-- Rendered via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SCREEN: JADWAL & HASIL -->
             <div id="screen-jadwal-hasil" class="space-y-4 md:space-y-6 screen-view hidden max-w-4xl mx-auto w-full">
                 <div class="bg-white p-3 md:p-4 rounded-xl border border-slate-200 shadow-sm flex flex-col md:flex-row gap-3 justify-between items-center">
                     <div class="w-full md:w-72">
@@ -148,9 +161,6 @@
                         <select id="select-kategori-jadwal" onchange="loadJadwalHasil()" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-slate-50 font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-shadow shadow-sm">
                         </select>
                     </div>
-                    <button onclick="fetchDataFromServer()" class="w-full md:w-auto px-4 py-2 bg-blue-50 text-blue-600 rounded-lg text-xs font-bold border border-blue-200 hover:bg-blue-100 transition flex justify-center items-center space-x-2">
-                        <span class="text-base">&#8635;</span> <span>Refresh Data Server</span>
-                    </button>
                 </div>
 
                 <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden w-full">
@@ -159,6 +169,7 @@
                 </div>
             </div>
 
+            <!-- SCREEN: INPUT SKOR -->
             <div id="screen-input-skor" class="space-y-4 md:space-y-6 screen-view hidden max-w-4xl mx-auto w-full">
                 <div class="bg-white p-3 md:p-4 rounded-xl border border-slate-200 shadow-sm flex flex-col md:flex-row gap-3 justify-between items-center">
                     <div class="w-full md:w-72">
@@ -166,9 +177,6 @@
                         <select id="select-kategori-input" onchange="loadMatchesToInput()" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-amber-50 font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-shadow shadow-sm">
                         </select>
                     </div>
-                    <button onclick="fetchDataFromServer()" class="w-full md:w-auto px-4 py-2 bg-blue-50 text-blue-600 rounded-lg text-xs font-bold border border-blue-200 hover:bg-blue-100 transition flex justify-center items-center space-x-2">
-                        <span class="text-base">&#8635;</span> <span>Refresh Data Server</span>
-                    </button>
                 </div>
 
                 <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden w-full">
@@ -177,6 +185,7 @@
                 </div>
             </div>
 
+            <!-- SCREEN: KLASEMEN KATEGORI -->
             <div id="screen-klasemen-kategori" class="space-y-4 md:space-y-6 screen-view hidden max-w-5xl mx-auto w-full">
                 <div class="bg-white p-3 md:p-4 rounded-xl border border-slate-200 shadow-sm">
                     <div class="w-full md:w-72">
@@ -187,10 +196,6 @@
                 </div>
 
                 <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden w-full">
-                    <div class="px-4 py-3 md:px-6 md:py-4 border-b border-slate-100 bg-slate-50 flex justify-between items-center">
-                        <h4 class="font-bold text-slate-900 text-xs md:text-sm uppercase tracking-wider">Klasemen Sementara</h4>
-                    </div>
-                    
                     <div class="w-full overflow-x-auto table-scroll-container">
                         <table class="w-full text-left border-collapse min-w-[700px]">
                             <thead>
@@ -218,7 +223,7 @@
 
     <script>
         // ======= KONFIGURASI API BACKEND =======
-        const SCRIPT_URL = "https://script.google.com/macros/s/AKfycby5DqSq6iWjqgUQr5xa4obVt6oKMf1BV3oO036G6A3DXHZvEmHTNus1Am3qMjxv5Ah6/exec";
+        const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxX34BopptJOhs_CtGnL-Yy3Aa6xck68ndEtGyyadlMaDqptFQGDrwXLNKamUNP2Zy_/exec";
         // =======================================
 
         const directorates = [
@@ -238,11 +243,10 @@
         ];
 
         let tournamentMatches = [];
+        let dataPerwakilan = []; // Array penampung data perwakilan baru
         let isAdminAuthenticated = false;
 
         function checkEnvironment() {
-            // Karena aplikasi kini berjalan dari luar (GitHub), 
-            // indikator langsung menunjukkan status koneksi API eksternal.
             const badge = document.getElementById('env-badge');
             badge.innerHTML = `<span class="flex items-center space-x-1"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span><span>API Terhubung</span></span>`;
             badge.className = "text-[9px] md:text-xs font-bold px-2 py-1 md:py-1.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 shadow-sm whitespace-nowrap";
@@ -256,37 +260,41 @@
         }
 
         function fetchDataFromServer() {
-            setLoading(true, "Mengunduh data dari server...");
+            setLoading(true, "Mengunduh struktur database...");
             
-            fetch(SCRIPT_URL + "?action=getMatches")
+            // Modifikasi endpoint menjadi action=getAllData
+            fetch(SCRIPT_URL + "?action=getAllData")
                 .then(response => response.json())
                 .then(data => {
-                    if (!data || data.length === 0) {
-                        alert("Data kosong. Pastikan script Google Apps sudah dijalankan untuk inisialisasi sheet.");
+                    if (!data.matches || data.matches.length === 0) {
+                        alert("Data kosong. Pastikan script backend sudah benar.");
                         setLoading(false);
                         return;
                     } 
                     
-                    tournamentMatches = data.map(d => ({
+                    tournamentMatches = data.matches.map(d => ({
                         ...d,
                         played: (d.played === true || String(d.played).toLowerCase() === "true"),
                         scoreA: d.scoreA !== "" ? parseInt(d.scoreA) : "",
-                        scoreB: d.scoreB !== "" ? parseInt(d.scoreB) : ""
+                        scoreB: d.scoreB !== "" ? parseInt(d.scoreB) : "",
+                        matchDate: d.matchDate ? d.matchDate : "-"
                     }));
+
+                    dataPerwakilan = data.perwakilan || [];
+
                     renderAll();
                     setLoading(false);
                 })
                 .catch(error => {
                     setLoading(false);
                     console.error("Fetch error:", error);
-                    alert("Gagal terhubung ke database. Pastikan Web App disetting ke 'Anyone'.");
+                    alert("Gagal terhubung ke database. Pastikan Web App versi terbaru sudah di-Deploy.");
                 });
         }
 
         window.saveMatchScore = function(matchId) {
             const valA = document.getElementById(`scoreA_${matchId}`).value;
             const valB = document.getElementById(`scoreB_${matchId}`).value;
-
             const matchIndex = tournamentMatches.findIndex(m => m.id === matchId);
             if (matchIndex === -1) return;
 
@@ -303,10 +311,7 @@
 
             fetch(SCRIPT_URL, {
                 method: "POST",
-                // Menggunakan text/plain sangat penting untuk menghindari blokir CORS Preflight dari Google Server
-                headers: {
-                    "Content-Type": "text/plain;charset=utf-8" 
-                },
+                headers: { "Content-Type": "text/plain;charset=utf-8" },
                 body: JSON.stringify({
                     action: "updateScore",
                     matchId: matchId,
@@ -319,7 +324,6 @@
             .then(response => response.json())
             .then(result => {
                 if(result.status === "success") {
-                    // Update state lokal agar tidak perlu fetch semua data lagi untuk tampilan real-time
                     tournamentMatches[matchIndex].scoreA = sA;
                     tournamentMatches[matchIndex].scoreB = sB;
                     tournamentMatches[matchIndex].played = isPlayed;
@@ -373,6 +377,9 @@
             if (tabId === 'dashboard') {
                 pageTitle.innerText = "Dashboard Juara Umum";
                 renderDashboard();
+            } else if (tabId === 'perwakilan') {
+                pageTitle.innerText = "Daftar Pemain Tim";
+                renderPerwakilan();
             } else if (tabId === 'jadwal-hasil') {
                 pageTitle.innerText = "Jadwal & Hasil Pertandingan";
                 loadJadwalHasil();
@@ -495,6 +502,61 @@
             });
         }
 
+        // FUNGSI BARU: Merender data perwakilan dari array 2D
+        function renderPerwakilan() {
+            const thead = document.getElementById('thead-perwakilan');
+            const tbody = document.getElementById('tbody-perwakilan');
+            thead.innerHTML = "";
+            tbody.innerHTML = "";
+
+            if (!dataPerwakilan || dataPerwakilan.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="10" class="px-4 py-6 text-center text-slate-400 italic">Data perwakilan belum tersedia di server.</td></tr>`;
+                return;
+            }
+
+            // Membangun Header (Baris pertama dari array)
+            const headerRow = document.createElement('tr');
+            dataPerwakilan[0].forEach(headerText => {
+                const th = document.createElement('th');
+                th.className = "px-3 py-3 md:px-4 md:py-3 text-center whitespace-nowrap";
+                th.innerText = headerText;
+                headerRow.appendChild(th);
+            });
+            thead.appendChild(headerRow);
+
+            // Membangun Body
+            let currentCabang = "";
+            for (let i = 1; i < dataPerwakilan.length; i++) {
+                const row = dataPerwakilan[i];
+                const tr = document.createElement('tr');
+                tr.className = i % 2 === 0 ? "bg-white" : "bg-slate-50/50 hover:bg-slate-100 transition-colors";
+
+                row.forEach((cellData, colIndex) => {
+                    const td = document.createElement('td');
+                    td.className = "px-3 py-2 md:px-4 md:py-3 whitespace-nowrap";
+                    
+                    // Logika ringan untuk grouping cabang olahraga agar mirip gambar
+                    if (colIndex === 0) {
+                        td.className += " font-bold bg-slate-100/50 align-middle text-center border-r";
+                        if (cellData !== "") {
+                            currentCabang = cellData;
+                            td.innerText = cellData;
+                        } else {
+                            td.innerText = "";
+                        }
+                    } else if (colIndex === 1) {
+                        td.className += " font-semibold bg-white border-r text-slate-800";
+                        td.innerText = cellData;
+                    } else {
+                        td.innerText = cellData || "-";
+                    }
+
+                    tr.appendChild(td);
+                });
+                tbody.appendChild(tr);
+            }
+        }
+
         function renderKlasemenKategori() {
             const catName = document.getElementById('select-kategori-klasemen').value;
             const standings = calculateKlasemenForCategory(catName);
@@ -544,10 +606,14 @@
                 let scoreADisplay = m.played ? m.scoreA : "-";
                 let scoreBDisplay = m.played ? m.scoreB : "-";
 
+                // Menyelipkan variabel Tanggal (matchDate)
                 div.innerHTML = `
                     ${bgDeco}
-                    <div class="w-full flex justify-between items-center mb-1 relative z-10">
-                        <span class="text-[9px] md:text-[10px] bg-slate-800 text-white font-bold px-2 py-0.5 rounded-full tracking-wider shadow-sm">MATCH ${m.matchNumber}</span>
+                    <div class="w-full flex justify-between items-center mb-1 relative z-10 border-b border-slate-100 pb-2">
+                        <div class="flex items-center space-x-2">
+                            <span class="text-[9px] md:text-[10px] bg-slate-800 text-white font-bold px-2 py-0.5 rounded-full tracking-wider shadow-sm">MATCH ${m.matchNumber}</span>
+                            <span class="text-[9px] md:text-xs text-blue-700 font-semibold flex items-center"><span class="mr-1">🕒</span> ${m.matchDate}</span>
+                        </div>
                         ${m.played ? `<span class="text-[9px] font-bold ${isDraw ? 'text-amber-700 bg-amber-100' : 'text-emerald-600 bg-emerald-100'} px-2 py-0.5 rounded-full">${isDraw ? 'Seri' : 'Selesai'}</span>` : `<span class="text-[9px] font-bold text-slate-400 bg-slate-100 px-2 py-0.5 rounded-full">Belum</span>`}
                     </div>
                     
@@ -590,10 +656,14 @@
                 
                 const bgDeco = m.played ? (isDraw ? `<div class="absolute -right-4 -bottom-4 opacity-5 text-6xl pointer-events-none">🤝</div>` : `<div class="absolute -right-4 -bottom-4 opacity-5 text-6xl pointer-events-none">✅</div>`) : '';
 
+                // Menyelipkan variabel Tanggal (matchDate)
                 div.innerHTML = `
                     ${bgDeco}
-                    <div class="w-full flex justify-between items-center mb-1 relative z-10">
-                        <span class="text-[9px] md:text-[10px] bg-slate-800 text-white font-bold px-2 py-0.5 rounded-full tracking-wider shadow-sm">MATCH ${m.matchNumber}</span>
+                    <div class="w-full flex justify-between items-center mb-1 relative z-10 border-b border-amber-200/50 pb-2">
+                        <div class="flex items-center space-x-2">
+                            <span class="text-[9px] md:text-[10px] bg-slate-800 text-white font-bold px-2 py-0.5 rounded-full tracking-wider shadow-sm">MATCH ${m.matchNumber}</span>
+                            <span class="text-[9px] md:text-xs text-blue-700 font-semibold flex items-center"><span class="mr-1">🕒</span> ${m.matchDate}</span>
+                        </div>
                         ${m.played ? `<span class="text-[9px] font-bold ${isDraw ? 'text-amber-700 bg-amber-100' : 'text-emerald-600 bg-emerald-100'} px-2 py-0.5 rounded-full">${isDraw ? 'Seri' : 'Selesai'}</span>` : `<span class="text-[9px] font-bold text-slate-400 bg-slate-100 px-2 py-0.5 rounded-full">Belum</span>`}
                     </div>
                     
@@ -632,6 +702,7 @@
         function renderAll() {
             populateDropdowns();
             renderDashboard();
+            renderPerwakilan();
             loadJadwalHasil();
             loadMatchesToInput();
         }
