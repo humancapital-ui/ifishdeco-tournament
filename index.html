@@ -129,7 +129,7 @@
                 </div>
             </div>
 
-            <!-- SCREEN: DAFTAR PERWAKILAN (WITH STICKY/FREEZE COLUMN) -->
+            <!-- SCREEN: DAFTAR PERWAKILAN -->
             <div id="screen-perwakilan" class="space-y-4 md:space-y-6 screen-view hidden max-w-full mx-auto w-full">
                 <div class="bg-white p-3 md:p-5 rounded-xl border border-slate-200 shadow-sm flex justify-between items-center">
                     <div>
@@ -156,7 +156,6 @@
             <!-- SCREEN: JADWAL & HASIL -->
             <div id="screen-jadwal-hasil" class="space-y-4 md:space-y-6 screen-view hidden max-w-4xl mx-auto w-full">
                 <div class="bg-white p-3 md:p-4 rounded-xl border border-slate-200 shadow-sm flex flex-col md:flex-row gap-3 justify-between items-center">
-                    <!-- LEBAR DIPERBESAR AGAR TEKS DROPDOWN TIDAK KEPOTONG -->
                     <div class="w-full md:w-[450px] lg:w-[500px]">
                         <label class="block text-[10px] md:text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1 md:mb-1.5 ml-1">Pilih Kategori Lomba</label>
                         <select id="select-kategori-jadwal" onchange="loadJadwalHasil()" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-slate-50 font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-shadow shadow-sm">
@@ -173,7 +172,6 @@
             <!-- SCREEN: INPUT SKOR -->
             <div id="screen-input-skor" class="space-y-4 md:space-y-6 screen-view hidden max-w-4xl mx-auto w-full">
                 <div class="bg-white p-3 md:p-4 rounded-xl border border-slate-200 shadow-sm flex flex-col md:flex-row gap-3 justify-between items-center">
-                    <!-- LEBAR DIPERBESAR AGAR TEKS DROPDOWN TIDAK KEPOTONG -->
                     <div class="w-full md:w-[450px] lg:w-[500px]">
                         <label class="block text-[10px] md:text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1 md:mb-1.5 ml-1">Kategori Lomba (Input Mode)</label>
                         <select id="select-kategori-input" onchange="loadMatchesToInput()" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-amber-50 font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-shadow shadow-sm">
@@ -190,7 +188,6 @@
             <!-- SCREEN: KLASEMEN KATEGORI -->
             <div id="screen-klasemen-kategori" class="space-y-4 md:space-y-6 screen-view hidden max-w-5xl mx-auto w-full">
                 <div class="bg-white p-3 md:p-4 rounded-xl border border-slate-200 shadow-sm">
-                    <!-- LEBAR DIPERBESAR AGAR TEKS DROPDOWN TIDAK KEPOTONG -->
                     <div class="w-full md:w-[450px] lg:w-[500px]">
                         <label class="block text-[10px] md:text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1 md:mb-1.5 ml-1">Kategori Lomba</label>
                         <select id="select-kategori-klasemen" onchange="renderKlasemenKategori()" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-slate-50 font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-shadow shadow-sm">
@@ -268,13 +265,17 @@
                         return;
                     } 
                     
-                    tournamentMatches = data.matches.map(d => ({
-                        ...d,
-                        played: (d.played === true || String(d.played).toLowerCase() === "true"),
-                        scoreA: d.scoreA !== "" ? parseInt(d.scoreA) : "",
-                        scoreB: d.scoreB !== "" ? parseInt(d.scoreB) : "",
-                        matchDate: d.matchDate ? d.matchDate : "-"
-                    }));
+                    tournamentMatches = data.matches.map(d => {
+                        const hasScore = d.scoreA !== "" && d.scoreB !== "";
+                        
+                        return {
+                            ...d,
+                            played: (d.played === true || String(d.played).toLowerCase() === "true" || String(d.played).toLowerCase() === "benar" || hasScore),
+                            scoreA: d.scoreA !== "" ? parseInt(d.scoreA) : "",
+                            scoreB: d.scoreB !== "" ? parseInt(d.scoreB) : "",
+                            matchDate: d.matchDate ? d.matchDate : "-"
+                        };
+                    });
 
                     categories = [...new Set(tournamentMatches.map(m => m.category))];
                     dataPerwakilan = data.perwakilan || [];
@@ -449,25 +450,38 @@
 
         function renderDashboard() {
             let aggregate = {};
-            directorates.forEach(dir => { aggregate[dir] = { name: dir, gold: 0, silver: 0, bronze: 0, rankPoints: 0 }; });
+            directorates.forEach(dir => { 
+                aggregate[dir] = { 
+                    name: dir, 
+                    gold: 0, silver: 0, bronze: 0, 
+                    rankPoints: 0, 
+                    totalMatchPoints: 0, 
+                    totalScoreDiff: 0    
+                }; 
+            });
 
             categories.forEach(cat => {
                 const standings = calculateKlasemenForCategory(cat);
                 standings.forEach((row, index) => {
-                    if (row.points > 0) {
-                        let pointsAwarded = 0;
-                        if (index === 0) { aggregate[row.name].gold += 1; pointsAwarded = 3; } 
-                        else if (index === 1) { aggregate[row.name].silver += 1; pointsAwarded = 2; } 
-                        else if (index === 2) { aggregate[row.name].bronze += 1; pointsAwarded = 1; }
-                        aggregate[row.name].rankPoints += pointsAwarded;
+                    if (row.played > 0) {
+                        if (index === 0) { aggregate[row.name].gold += 1; aggregate[row.name].rankPoints += 3; } 
+                        else if (index === 1) { aggregate[row.name].silver += 1; aggregate[row.name].rankPoints += 2; } 
+                        else if (index === 2) { aggregate[row.name].bronze += 1; aggregate[row.name].rankPoints += 1; }
                     }
+                    aggregate[row.name].totalMatchPoints += row.points;
+                    aggregate[row.name].totalScoreDiff += (row.scoreFor - row.scoreAgainst);
                 });
             });
 
             let aggArray = Object.values(aggregate);
+            
             aggArray.sort((a, b) => {
-                if (b.rankPoints !== a.rankPoints) return b.rankPoints - a.rankPoints;
-                return b.gold - a.gold; 
+                if (b.rankPoints !== a.rankPoints) return b.rankPoints - a.rankPoints; 
+                if (b.gold !== a.gold) return b.gold - a.gold;                         
+                if (b.silver !== a.silver) return b.silver - a.silver;                 
+                if (b.bronze !== a.bronze) return b.bronze - a.bronze;                 
+                if (b.totalMatchPoints !== a.totalMatchPoints) return b.totalMatchPoints - a.totalMatchPoints; 
+                return b.totalScoreDiff - a.totalScoreDiff;                            
             });
 
             const tbody = document.getElementById('tbody-juara-umum');
