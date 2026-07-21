@@ -19,7 +19,6 @@
         ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
         .table-scroll-container { -webkit-overflow-scrolling: touch; }
         
-        /* Tambahan CSS khusus untuk tabel perwakilan agar rapi seperti gambar */
         .table-perwakilan th, .table-perwakilan td { border: 1px solid #e2e8f0; }
         .table-perwakilan thead th { background-color: #0f172a; color: white; border-color: #1e293b; }
     </style>
@@ -127,7 +126,7 @@
                 </div>
             </div>
 
-            <!-- SCREEN: DAFTAR PERWAKILAN (BARU) -->
+            <!-- SCREEN: DAFTAR PERWAKILAN -->
             <div id="screen-perwakilan" class="space-y-4 md:space-y-6 screen-view hidden max-w-full mx-auto w-full">
                 <div class="bg-white p-3 md:p-5 rounded-xl border border-slate-200 shadow-sm flex justify-between items-center">
                     <div>
@@ -143,10 +142,8 @@
                     <div class="w-full overflow-x-auto table-scroll-container">
                         <table class="w-full text-left border-collapse table-perwakilan text-xs md:text-sm">
                             <thead id="thead-perwakilan">
-                                <!-- Rendered via JS -->
                             </thead>
                             <tbody id="tbody-perwakilan" class="divide-y divide-slate-100 font-medium text-slate-700">
-                                <!-- Rendered via JS -->
                             </tbody>
                         </table>
                     </div>
@@ -243,7 +240,7 @@
         ];
 
         let tournamentMatches = [];
-        let dataPerwakilan = []; // Array penampung data perwakilan baru
+        let dataPerwakilan = []; 
         let isAdminAuthenticated = false;
 
         function checkEnvironment() {
@@ -262,7 +259,6 @@
         function fetchDataFromServer() {
             setLoading(true, "Mengunduh struktur database...");
             
-            // Modifikasi endpoint menjadi action=getAllData
             fetch(SCRIPT_URL + "?action=getAllData")
                 .then(response => response.json())
                 .then(data => {
@@ -416,7 +412,8 @@
                 standings[dir] = { name: dir, played: 0, won: 0, drawn: 0, lost: 0, scoreFor: 0, scoreAgainst: 0, points: 0 };
             });
 
-            const catMatches = tournamentMatches.filter(m => m.category === catName);
+            // MENGGUNAKAN INCLUDES UNTUK OPSI B
+            const catMatches = tournamentMatches.filter(m => m.category.includes(catName));
 
             catMatches.forEach(m => {
                 if (m.played) {
@@ -502,7 +499,6 @@
             });
         }
 
-        // FUNGSI BARU: Merender data perwakilan dari array 2D
         function renderPerwakilan() {
             const thead = document.getElementById('thead-perwakilan');
             const tbody = document.getElementById('tbody-perwakilan');
@@ -514,7 +510,6 @@
                 return;
             }
 
-            // Membangun Header (Baris pertama dari array)
             const headerRow = document.createElement('tr');
             dataPerwakilan[0].forEach(headerText => {
                 const th = document.createElement('th');
@@ -524,7 +519,6 @@
             });
             thead.appendChild(headerRow);
 
-            // Membangun Body
             let currentCabang = "";
             for (let i = 1; i < dataPerwakilan.length; i++) {
                 const row = dataPerwakilan[i];
@@ -535,7 +529,6 @@
                     const td = document.createElement('td');
                     td.className = "px-3 py-2 md:px-4 md:py-3 whitespace-nowrap";
                     
-                    // Logika ringan untuk grouping cabang olahraga agar mirip gambar
                     if (colIndex === 0) {
                         td.className += " font-bold bg-slate-100/50 align-middle text-center border-r";
                         if (cellData !== "") {
@@ -593,7 +586,8 @@
             const container = document.getElementById('container-jadwal-hasil');
             container.innerHTML = "";
 
-            const catMatches = tournamentMatches.filter(m => m.category === catName);
+            // MENGGUNAKAN INCLUDES UNTUK OPSI B
+            const catMatches = tournamentMatches.filter(m => m.category.includes(catName));
 
             catMatches.forEach(m => {
                 const isDraw = m.played && m.scoreA === m.scoreB;
@@ -606,7 +600,6 @@
                 let scoreADisplay = m.played ? m.scoreA : "-";
                 let scoreBDisplay = m.played ? m.scoreB : "-";
 
-                // Menyelipkan variabel Tanggal (matchDate)
                 div.innerHTML = `
                     ${bgDeco}
                     <div class="w-full flex justify-between items-center mb-1 relative z-10 border-b border-slate-100 pb-2">
@@ -646,7 +639,8 @@
             const container = document.getElementById('container-matches');
             container.innerHTML = "";
 
-            const catMatches = tournamentMatches.filter(m => m.category === catName);
+            // MENGGUNAKAN INCLUDES UNTUK OPSI B
+            const catMatches = tournamentMatches.filter(m => m.category.includes(catName));
 
             catMatches.forEach(m => {
                 const isDraw = m.played && m.scoreA === m.scoreB;
@@ -656,7 +650,6 @@
                 
                 const bgDeco = m.played ? (isDraw ? `<div class="absolute -right-4 -bottom-4 opacity-5 text-6xl pointer-events-none">🤝</div>` : `<div class="absolute -right-4 -bottom-4 opacity-5 text-6xl pointer-events-none">✅</div>`) : '';
 
-                // Menyelipkan variabel Tanggal (matchDate)
                 div.innerHTML = `
                     ${bgDeco}
                     <div class="w-full flex justify-between items-center mb-1 relative z-10 border-b border-amber-200/50 pb-2">
