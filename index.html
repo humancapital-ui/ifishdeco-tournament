@@ -25,7 +25,7 @@
 </head>
 <body class="text-slate-800 antialiased pb-20 md:pb-0 md:pl-64">
 
-    <!-- Loading Overlay -->
+    <!-- Loading Overlay (z-50) -->
     <div id="loading-overlay" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex flex-col items-center justify-center hidden">
         <div class="bg-white p-6 rounded-2xl shadow-xl flex flex-col items-center space-y-4">
             <div class="loader w-10 h-10 border-4"></div>
@@ -33,7 +33,7 @@
         </div>
     </div>
 
-    <!-- Navigation -->
+    <!-- Navigation (z-40) -->
     <aside class="fixed bottom-0 left-0 w-full md:w-64 md:top-0 md:h-screen bg-slate-950 text-slate-200 flex flex-row md:flex-col z-40 shadow-[0_-4px_10px_rgba(0,0,0,0.2)] md:shadow-none border-t md:border-t-0 md:border-r border-slate-800">
         <div class="hidden md:flex p-5 border-b border-slate-800 items-center space-x-3">
             <div class="bg-red-600 text-white p-2 rounded-lg font-bold tracking-wider text-sm shadow-md">IFISHDECO</div>
@@ -84,7 +84,7 @@
     </aside>
 
     <div class="w-full min-h-screen flex flex-col">
-        <!-- Header -->
+        <!-- Header (z-30) -->
         <header class="sticky top-0 bg-white border-b border-slate-200 flex items-center justify-between p-3 md:px-8 md:py-4 shrink-0 shadow-sm z-30 w-full">
             <div class="flex items-center space-x-3">
                 <div class="bg-red-600 text-white p-1.5 rounded-md font-bold tracking-wider text-[10px] md:hidden">IFISHDECO</div>
@@ -109,17 +109,25 @@
                     </div>
                 </div>
 
-                <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden w-full">
-                    <div class="w-full overflow-x-auto table-scroll-container">
+                <!-- Kontainer Fullscreen Dashboard -->
+                <div id="wrapper-dashboard" class="bg-white rounded-xl border border-slate-200 shadow-sm flex flex-col relative transition-all duration-300 w-full">
+                    <div class="px-3 py-3 md:px-6 md:py-4 border-b border-slate-100 bg-slate-50 flex justify-between items-center shrink-0">
+                        <h4 class="font-bold text-slate-900 text-xs md:text-sm uppercase tracking-wider">Papan Peringkat Umum</h4>
+                        <button onclick="toggleFullScreen('wrapper-dashboard', this)" class="text-[10px] md:text-xs font-bold bg-slate-800 text-white px-3 py-1.5 rounded-lg shadow-sm hover:bg-slate-700 transition flex items-center space-x-1.5 z-10">
+                            <span class="icon">⛶</span> <span class="text hidden md:inline">Perbesar</span><span class="text md:hidden">Zoom</span>
+                        </button>
+                    </div>
+                    
+                    <div class="w-full overflow-x-auto overflow-y-auto table-scroll-container flex-1 bg-white">
                         <table class="w-full text-left border-collapse min-w-[600px]">
                             <thead>
                                 <tr class="text-[10px] md:text-xs font-bold text-slate-500 uppercase bg-slate-100 border-b border-slate-200">
-                                    <th class="px-4 py-3 md:px-6 md:py-4 text-center w-12 md:w-16">Rank</th>
-                                    <th class="px-4 py-3 md:px-6 md:py-4">Direktorat</th>
-                                    <th class="px-4 py-3 md:px-6 md:py-4 text-center bg-amber-50/50">🥇 Emas</th>
-                                    <th class="px-4 py-3 md:px-6 md:py-4 text-center bg-slate-50">🥈 Perak</th>
-                                    <th class="px-4 py-3 md:px-6 md:py-4 text-center bg-amber-900/5">🥉 Prg</th>
-                                    <th class="px-4 py-3 md:px-6 md:py-4 text-center text-red-700 bg-red-50/50">Total Poin</th>
+                                    <th class="px-4 py-3 md:px-6 md:py-4 text-center w-12 md:w-16 sticky top-0 bg-slate-100 z-10">Rank</th>
+                                    <th class="px-4 py-3 md:px-6 md:py-4 sticky top-0 bg-slate-100 z-10">Direktorat</th>
+                                    <th class="px-4 py-3 md:px-6 md:py-4 text-center bg-amber-50/90 sticky top-0 z-10">🥇 Emas</th>
+                                    <th class="px-4 py-3 md:px-6 md:py-4 text-center bg-slate-50/90 sticky top-0 z-10">🥈 Perak</th>
+                                    <th class="px-4 py-3 md:px-6 md:py-4 text-center bg-amber-900/10 sticky top-0 z-10">🥉 Prg</th>
+                                    <th class="px-4 py-3 md:px-6 md:py-4 text-center text-red-700 bg-red-50/90 sticky top-0 z-10">Total Poin</th>
                                 </tr>
                             </thead>
                             <tbody id="tbody-juara-umum" class="divide-y divide-slate-100 text-xs md:text-sm font-medium text-slate-700">
@@ -133,16 +141,24 @@
             <div id="screen-perwakilan" class="space-y-4 md:space-y-6 screen-view hidden max-w-full mx-auto w-full">
                 <div class="bg-white p-3 md:p-5 rounded-xl border border-slate-200 shadow-sm flex justify-between items-center">
                     <div>
-                        <h3 class="font-bold text-slate-900 text-sm md:text-base">Daftar Pemain / Perwakilan Direktorat</h3>
-                        <p class="text-xs text-slate-500 mt-1">Data ditarik secara real-time dari Spreadsheet panitia.</p>
+                        <h3 class="font-bold text-slate-900 text-sm md:text-base">Daftar Pemain Tim</h3>
+                        <p class="text-xs text-slate-500 mt-1 hidden md:block">Data ditarik secara real-time dari Spreadsheet panitia.</p>
                     </div>
                     <button onclick="fetchDataFromServer()" class="px-3 py-1.5 md:px-4 md:py-2 bg-blue-50 text-blue-600 rounded-lg text-xs font-bold border border-blue-200 hover:bg-blue-100 transition flex justify-center items-center space-x-2">
                         <span class="text-base">&#8635;</span> <span class="hidden md:inline">Refresh Data</span>
                     </button>
                 </div>
                 
-                <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden w-full relative">
-                    <div class="w-full overflow-x-auto table-scroll-container">
+                <!-- Kontainer Fullscreen Perwakilan -->
+                <div id="wrapper-perwakilan" class="bg-white rounded-xl border border-slate-200 shadow-sm flex flex-col relative transition-all duration-300 w-full">
+                    <div class="px-3 py-3 md:px-6 md:py-4 border-b border-slate-100 bg-slate-50 flex justify-between items-center shrink-0">
+                        <h4 class="font-bold text-slate-900 text-xs md:text-sm uppercase tracking-wider">Tabel Matriks Pemain</h4>
+                        <button onclick="toggleFullScreen('wrapper-perwakilan', this)" class="text-[10px] md:text-xs font-bold bg-slate-800 text-white px-3 py-1.5 rounded-lg shadow-sm hover:bg-slate-700 transition flex items-center space-x-1.5 z-10">
+                            <span class="icon">⛶</span> <span class="text hidden md:inline">Perbesar</span><span class="text md:hidden">Zoom</span>
+                        </button>
+                    </div>
+                    
+                    <div class="w-full overflow-x-auto overflow-y-auto table-scroll-container flex-1 bg-white relative">
                         <table class="w-full text-left border-collapse table-perwakilan text-xs md:text-sm">
                             <thead id="thead-perwakilan">
                             </thead>
@@ -187,7 +203,7 @@
 
             <!-- SCREEN: KLASEMEN KATEGORI -->
             <div id="screen-klasemen-kategori" class="space-y-4 md:space-y-6 screen-view hidden max-w-5xl mx-auto w-full">
-                <div class="bg-white p-3 md:p-4 rounded-xl border border-slate-200 shadow-sm">
+                <div class="bg-white p-3 md:p-4 rounded-xl border border-slate-200 shadow-sm flex flex-col md:flex-row justify-between items-start md:items-center gap-3">
                     <div class="w-full md:w-[450px] lg:w-[500px]">
                         <label class="block text-[10px] md:text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1 md:mb-1.5 ml-1">Kategori Lomba</label>
                         <select id="select-kategori-klasemen" onchange="renderKlasemenKategori()" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-slate-50 font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-shadow shadow-sm">
@@ -195,20 +211,28 @@
                     </div>
                 </div>
 
-                <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden w-full">
-                    <div class="w-full overflow-x-auto table-scroll-container">
+                <!-- Kontainer Fullscreen Klasemen -->
+                <div id="wrapper-klasemen" class="bg-white rounded-xl border border-slate-200 shadow-sm flex flex-col relative transition-all duration-300 w-full mt-4">
+                    <div class="px-3 py-3 md:px-6 md:py-4 border-b border-slate-100 bg-slate-50 flex justify-between items-center shrink-0">
+                        <h4 class="font-bold text-slate-900 text-xs md:text-sm uppercase tracking-wider">Klasemen Kategori</h4>
+                        <button onclick="toggleFullScreen('wrapper-klasemen', this)" class="text-[10px] md:text-xs font-bold bg-slate-800 text-white px-3 py-1.5 rounded-lg shadow-sm hover:bg-slate-700 transition flex items-center space-x-1.5 z-10">
+                            <span class="icon">⛶</span> <span class="text hidden md:inline">Perbesar</span><span class="text md:hidden">Zoom</span>
+                        </button>
+                    </div>
+                    
+                    <div class="w-full overflow-x-auto overflow-y-auto table-scroll-container flex-1 bg-white">
                         <table class="w-full text-left border-collapse min-w-[700px]">
                             <thead>
                                 <tr class="text-[10px] md:text-xs font-bold text-slate-500 uppercase bg-slate-100 border-b border-slate-200">
-                                    <th class="px-4 py-3 md:px-6 md:py-4 text-center w-12 md:w-16">Rank</th>
-                                    <th class="px-4 py-3 md:px-6 md:py-4">Tim Direktorat</th>
-                                    <th class="px-3 py-3 md:px-6 md:py-4 text-center">Main</th>
-                                    <th class="px-3 py-3 md:px-6 md:py-4 text-center text-emerald-600">M</th>
-                                    <th class="px-3 py-3 md:px-6 md:py-4 text-center text-amber-500">S</th>
-                                    <th class="px-3 py-3 md:px-6 md:py-4 text-center text-rose-600">K</th>
-                                    <th class="px-3 py-3 md:px-6 md:py-4 text-center" title="Skor Memasukkan">S(+)</th>
-                                    <th class="px-3 py-3 md:px-6 md:py-4 text-center" title="Skor Kemasukan">S(-)</th>
-                                    <th class="px-4 py-3 md:px-6 md:py-4 text-center text-slate-900 bg-slate-200/50">Poin</th>
+                                    <th class="px-4 py-3 md:px-6 md:py-4 text-center w-12 md:w-16 sticky top-0 bg-slate-100 z-10">Rank</th>
+                                    <th class="px-4 py-3 md:px-6 md:py-4 sticky top-0 bg-slate-100 z-10">Tim Direktorat</th>
+                                    <th class="px-3 py-3 md:px-6 md:py-4 text-center sticky top-0 bg-slate-100 z-10">Main</th>
+                                    <th class="px-3 py-3 md:px-6 md:py-4 text-center text-emerald-600 sticky top-0 bg-slate-100 z-10">M</th>
+                                    <th class="px-3 py-3 md:px-6 md:py-4 text-center text-amber-500 sticky top-0 bg-slate-100 z-10">S</th>
+                                    <th class="px-3 py-3 md:px-6 md:py-4 text-center text-rose-600 sticky top-0 bg-slate-100 z-10">K</th>
+                                    <th class="px-3 py-3 md:px-6 md:py-4 text-center sticky top-0 bg-slate-100 z-10" title="Skor Memasukkan">S(+)</th>
+                                    <th class="px-3 py-3 md:px-6 md:py-4 text-center sticky top-0 bg-slate-100 z-10" title="Skor Kemasukan">S(-)</th>
+                                    <th class="px-4 py-3 md:px-6 md:py-4 text-center text-slate-900 bg-slate-200/90 sticky top-0 z-10">Poin</th>
                                 </tr>
                             </thead>
                             <tbody id="tbody-klasemen-kategori" class="divide-y divide-slate-100 text-xs md:text-sm font-medium text-slate-700">
@@ -239,6 +263,49 @@
         let tournamentMatches = [];
         let dataPerwakilan = []; 
         let isAdminAuthenticated = false;
+
+        // --- FUNGSI BARU: TOGGLE FULLSCREEN ---
+        function toggleFullScreen(wrapperId, btnElement) {
+            const wrapper = document.getElementById(wrapperId);
+            const isFS = wrapper.classList.contains('fixed');
+
+            if (!isFS) {
+                // Masuk Fullscreen (z-[45] agar di atas z-40 navbar, tapi di bawah z-50 loader)
+                wrapper.classList.remove('rounded-xl', 'border', 'shadow-sm', 'relative', 'mt-4');
+                wrapper.classList.add('fixed', 'inset-0', 'z-[45]', 'rounded-none');
+                
+                // Ubah gaya tombol menjadi merah
+                btnElement.classList.remove('bg-slate-800');
+                btnElement.classList.add('bg-rose-600');
+                btnElement.querySelector('.icon').innerText = '✖';
+                
+                const texts = btnElement.querySelectorAll('.text');
+                texts[0].innerText = 'Tutup';
+                texts[1].innerText = 'Tutup';
+                
+                // Cegah bodi halaman ikut bergulir
+                document.body.style.overflow = 'hidden'; 
+            } else {
+                // Keluar Fullscreen
+                wrapper.classList.remove('fixed', 'inset-0', 'z-[45]', 'rounded-none');
+                wrapper.classList.add('rounded-xl', 'border', 'shadow-sm', 'relative');
+                
+                if (wrapperId === 'wrapper-klasemen') { wrapper.classList.add('mt-4'); }
+
+                // Kembalikan gaya tombol menjadi gelap
+                btnElement.classList.remove('bg-rose-600');
+                btnElement.classList.add('bg-slate-800');
+                btnElement.querySelector('.icon').innerText = '⛶';
+                
+                const texts = btnElement.querySelectorAll('.text');
+                texts[0].innerText = 'Perbesar';
+                texts[1].innerText = 'Zoom';
+                
+                // Kembalikan bodi halaman
+                document.body.style.overflow = '';
+            }
+        }
+        // --------------------------------------
 
         function checkEnvironment() {
             const badge = document.getElementById('env-badge');
@@ -388,6 +455,9 @@
                 pageTitle.innerText = "Klasemen Sementara";
                 renderKlasemenKategori();
             }
+            
+            // Tutup fullscreen aktif otomatis jika pindah tab
+            document.querySelectorAll('.bg-rose-600').forEach(btn => btn.click());
         }
 
         function populateDropdowns() {
@@ -530,11 +600,11 @@
                 let baseClasses = "px-3 py-3 md:px-4 md:py-3 text-center whitespace-nowrap";
                 
                 if (colIndex === 0) {
-                    th.className = baseClasses + " sticky left-0 z-20 bg-slate-900 border-r border-slate-700 min-w-[100px] max-w-[100px]";
+                    th.className = baseClasses + " sticky top-0 left-0 z-30 bg-slate-900 border-r border-slate-700 min-w-[100px] max-w-[100px]";
                 } else if (colIndex === 1) {
-                    th.className = baseClasses + " sticky left-[100px] z-20 bg-slate-900 border-r border-slate-700 min-w-[160px] max-w-[160px] shadow-[4px_0_6px_-2px_rgba(0,0,0,0.3)]";
+                    th.className = baseClasses + " sticky top-0 left-[100px] z-30 bg-slate-900 border-r border-slate-700 min-w-[160px] max-w-[160px] shadow-[4px_0_6px_-2px_rgba(0,0,0,0.3)]";
                 } else {
-                    th.className = baseClasses;
+                    th.className = baseClasses + " sticky top-0 z-20 bg-slate-900";
                 }
                 
                 th.innerText = headerText;
@@ -555,7 +625,7 @@
                     let baseClasses = "px-3 py-2 md:px-4 md:py-3 whitespace-nowrap";
                     
                     if (colIndex === 0) {
-                        td.className = baseClasses + " sticky left-0 z-10 font-bold bg-slate-100 group-hover:bg-slate-200 align-middle text-center border-r border-slate-200 min-w-[100px] max-w-[100px] whitespace-normal break-words";
+                        td.className = baseClasses + " sticky left-0 z-20 font-bold bg-slate-100 group-hover:bg-slate-200 align-middle text-center border-r border-slate-200 min-w-[100px] max-w-[100px] whitespace-normal break-words";
                         if (cellData !== "") {
                             currentCabang = cellData;
                             td.innerText = cellData;
@@ -564,10 +634,10 @@
                         }
                     } else if (colIndex === 1) {
                         let rowBg = isEven ? "bg-white group-hover:bg-slate-100" : "bg-slate-50 group-hover:bg-slate-100";
-                        td.className = baseClasses + ` sticky left-[100px] z-10 font-semibold ${rowBg} border-r border-slate-200 text-slate-800 min-w-[160px] max-w-[160px] whitespace-normal break-words shadow-[4px_0_6px_-2px_rgba(0,0,0,0.1)] transition-colors`;
+                        td.className = baseClasses + ` sticky left-[100px] z-20 font-semibold ${rowBg} border-r border-slate-200 text-slate-800 min-w-[160px] max-w-[160px] whitespace-normal break-words shadow-[4px_0_6px_-2px_rgba(0,0,0,0.1)] transition-colors`;
                         td.innerText = cellData;
                     } else {
-                        td.className = baseClasses;
+                        td.className = baseClasses + " z-10";
                         td.innerText = cellData || "-";
                     }
                     tr.appendChild(td);
